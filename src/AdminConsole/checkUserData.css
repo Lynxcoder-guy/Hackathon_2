@@ -1,0 +1,173 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-page) 45%, var(--color-page)) 0%,
+    var(--color-page) 55%,
+    color-mix(in srgb, var(--color-primary) 18%, var(--color-page)) 100%
+  );
+  background-attachment: fixed;
+}
+
+.content-wrapper {
+  display: grid;
+  gap: 1rem;
+  width: min(90%, 72rem);
+  margin-inline: auto;
+  padding: 1.5rem;
+  background-color: var(--color-surface); /* Crisp white (#ffffff) */
+  border-radius: calc(var(--radius-card) + 0.25rem);
+  box-shadow: var(--shadow-card);
+}
+
+.check-user-detail,
+.content-part {
+  display: grid;
+  width: min(100% - 2rem, 70rem);
+  gap: 1rem;
+  margin-inline: auto;
+  padding-block: 1.25rem 3rem;
+}
+
+.content-part {
+  width: 100%;
+  padding-block: 0;
+}
+
+.check-user-detail h1,
+.check-user-detail h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+}
+
+.check-user-detail h1 {
+  margin-bottom: 0;
+}
+
+/* Shared card styling for both Riwayat Pemeriksaan and Saran Dokter */
+.check-user-detail section {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Doctor Advice specific accent & text styling */
+.doctor-advice-section {
+  border-left: 0.35rem solid var(--color-ink);
+}
+
+.doctor-advice-text {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--color-ink);
+  white-space: pre-line;
+}
+
+.doctor-advice-empty {
+  margin: 0;
+  font-style: italic;
+  color: color-mix(in srgb, var(--color-ink) 65%, transparent);
+}
+
+.checkup-table-wrapper {
+  overflow-x: auto;
+}
+
+.checkup-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.checkup-table th,
+.checkup-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.checkup-table th {
+  background: var(--color-page);
+}
+
+.check-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-button {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+.delete-user-button {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.delete-user-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(15 31 28 / 48%);
+}
+
+.delete-user-dialog {
+  width: min(100%, 30rem);
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.delete-user-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.delete-user-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 42rem) {
+  .check-user-detail,
+  .content-part {
+    gap: 1.25rem;
+  }
+
+  .check-user-detail {
+    padding-block: 2rem 4rem;
+  }
+
+  .check-user-detail section,
+  .delete-user-dialog {
+    padding: 1.5rem;
+  }
+}

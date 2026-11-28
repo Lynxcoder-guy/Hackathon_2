@@ -1,0 +1,112 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+.welcome {
+  display: flex;
+  width: min(100% - 2rem, 68rem);
+  gap: 1.5rem;
+  background: linear-gradient(to middle, var(--color-page), var(--color-primary));
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 2rem;
+}
+
+.welcome__header {
+  max-width: 42rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.welcome__title {
+  margin-bottom: 0.6rem;
+}
+
+.welcome__description {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.welcome__options {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.welcome__option {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.welcome__option-title {
+  margin-bottom: 0;
+}
+
+.welcome__option-description {
+  margin-bottom: 0;
+}
+
+.welcome__actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.welcome__button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.7rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+
+.welcome__button:hover {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.welcome__button--secondary {
+  background: #fff;
+  color: var(--color-primary-dark);
+}
+
+@media (min-width: 42rem) {
+  .welcome {
+    gap: 2rem;
+    padding-top: 3rem;
+  }
+
+  .welcome__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome__option {
+    padding: 1.75rem;
+  }
+}
+

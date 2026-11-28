@@ -1,0 +1,84 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.admin-login {
+  width: min(100% - 1.5rem, 36rem);
+  min-height: 80dvh; /* Takes up 8/10 of the mobile screen height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.75rem 3rem;
+  border-radius: 2rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-login > h1 {
+  font-size: 1.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.admin-login > form {
+  display: grid;
+  gap: 1.5rem; /* Bigger spacing between form fields and button */
+  padding: 1.75rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-login > form > div {
+  display: grid;
+  gap: 0.65rem; /* More breathing room between label and input */
+}
+
+.admin-login label {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.admin-login input,
+.admin-login button {
+  min-height: 3.15rem;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  border-radius: 0.75rem;
+}
+
+.admin-login > p {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .admin-login {
+    width: 95%;
+    min-height: auto;
+    padding: 3.5rem 2.5rem;
+  }
+
+  .admin-login > form {
+    padding: 2rem;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,299 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --ivory: #fffef2;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LAYOUT UTAMA (.checkup-page) - MOBILE FIRST
+   ========================================================= */
+
+.checkup-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Mencegah elemen anak melebarkan layar HP */
+  gap: 1.25rem;
+  width: min(94%, 1200px);
+  margin: 1rem auto;
+  padding: 1.25rem 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+#top-contents {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.checkup-page__header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+}
+
+.checkup-page__header p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  opacity: 0.8;
+}
+
+/* Kolom kiri (Riwayat + Ringkasan) */
+.checkup-left-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+/* Desktop: 2 kolom menyamping */
+@media (min-width: 56rem) {
+  .checkup-page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    margin: 2.5rem auto;
+    padding: 2.5rem;
+    gap: 2rem;
+  }
+
+  .checkup-left-column {
+    gap: 1.5rem;
+  }
+}
+
+/* =========================================================
+   KARTU RIWAYAT, RINGKASAN & FORM (.checkup-card)
+   ========================================================= */
+
+.checkup-card {
+  min-width: 0;
+  width: 100%;
+  padding: 1.15rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--ivory);
+  box-shadow: 0 0.25rem 1rem rgb(24 51 48 / 6%);
+}
+
+@media (min-width: 40rem) {
+  .checkup-card {
+    padding: 1.5rem;
+  }
+}
+
+.checkup-card h2 {
+  margin-top: 0;
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+}
+
+/* Ringkasan Kesehatan Pasien di dalam kartu */
+.summary-sml {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.summary-sml h3 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+  font-size: 1.05rem;
+}
+
+.summary-sml p {
+  margin: 0 0 0.65rem;
+}
+
+.summary-sml p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tabel Riwayat (bisa di-scroll horizontal dengan mulus di HP) */
+.checkup-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0.5rem;
+}
+
+.checkup-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.checkup-table th,
+.checkup-table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.checkup-table th {
+  background: var(--color-page);
+}
+
+/* =========================================================
+   FORM INPUT KESEHATAN (.checkup-form)
+   ========================================================= */
+
+.checkup-form {
+  display: grid;
+  grid-template-columns: 1fr; /* HP: 1 kolom penuh agar mudah diketik */
+  gap: 0.85rem;
+}
+
+/* Layar agak lebar / tablet & desktop: otomatis 2 kolom */
+@media (min-width: 32rem) {
+  .checkup-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.checkup-form__field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checkup-form__field label {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.checkup-form__field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.45rem;
+  background-color: var(--color-surface);
+  font: inherit;
+  font-size: 1rem; /* Mencegah auto-zoom di browser HP */
+}
+
+.checkup-form__submit {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkup-form__submit:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.checkup-form__submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* =========================================================
+   PESAN STATUS, AKSI USER & MODAL HAPUS
+   ========================================================= */
+
+.checkup-message--error {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--color-danger);
+}
+
+.checkup-message--success {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--color-primary);
+}
+
+.check-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.delete-user-button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: var(--color-danger);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.delete-user-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.delete-user-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 45%);
+}
+
+.delete-user-dialog {
+  width: min(100%, 28rem);
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 20%);
+}
+
+.delete-user-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.delete-user-form input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.45rem;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.delete-user-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

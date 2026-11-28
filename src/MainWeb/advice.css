@@ -1,0 +1,230 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Pastikan wadah utama React membentang penuh */
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-block: 1.5rem; /* Memberi jarak aman atas & bawah saat konten panjang */
+}
+
+.post-checkup-page {
+  display: grid;
+  width: min(100% - 2rem, 58rem);
+  margin: auto; /* Mengetengahkan secara horizontal DAN vertikal */
+  gap: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* ... (biarkan CSS bagian tengah tetap sama) ... */
+
+/* Tablet & Desktop */
+@media (min-width: 42rem) {
+  #root {
+    padding-block: 2.5rem;
+  }
+
+  .post-checkup-page {
+    margin: auto; /* Tetap di tengah layar pada desktop */
+    gap: 1.25rem;
+    padding: 2rem 2.25rem 3.5rem;
+  }
+
+  .post-checkup-page > form {
+    gap: 1.25rem;
+    padding: 1.75rem;
+  }
+
+  .post-checkup-page > form > button[type="submit"] {
+    width: auto;
+    justify-self: start;
+  }
+
+  .manual-actionable-plan {
+    padding: 1.25rem;
+  }
+
+  .manual-actionable-plan button {
+    width: auto;
+    justify-self: start;
+  }
+}
+
+
+.post-checkup-page {
+  display: grid;
+  width: min(100% - 2rem, 58rem);
+  margin: 1.5rem auto;
+  gap: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  padding: 1.5rem 1.25rem 2.5rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.post-checkup-page > h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+}
+
+.post-checkup-page > form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Shared input & textarea styling */
+.input-advice,
+.manual-actionable-plan input,
+.manual-actionable-plan textarea,
+.to-do-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1rem; /* Prevents auto-zoom on mobile browsers */
+}
+
+.input-advice {
+  min-height: 10rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+/* Primary form submit button */
+.post-checkup-page > form > button[type="submit"] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.post-checkup-page > form > button[type="submit"]:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}
+
+.post-checkup-page > form > button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Manual Actionable Plan section */
+.manual-actionable-plan {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background: #f8fbf9;
+}
+
+.manual-actionable-plan h2,
+.manual-actionable-plan h3 {
+  margin: 0;
+}
+
+.manual-actionable-plan > div {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.manual-actionable-plan fieldset {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.manual-actionable-plan legend {
+  padding-inline: 0.35rem;
+  font-weight: 650;
+}
+
+.manual-actionable-plan button {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.manual-actionable-plan button:hover:not(:disabled) {
+  background-color: var(--color-page);
+}
+
+/* Tablet & Desktop */
+@media (min-width: 42rem) {
+  .post-checkup-page {
+    margin: 2.5rem auto;
+    gap: 1.25rem;
+    padding: 2rem 2.25rem 3.5rem;
+  }
+
+  .post-checkup-page > form {
+    gap: 1.25rem;
+    padding: 1.75rem;
+  }
+
+  .post-checkup-page > form > button[type="submit"] {
+    width: auto;
+    justify-self: start;
+  }
+
+  .manual-actionable-plan {
+    padding: 1.25rem;
+  }
+
+  .manual-actionable-plan button {
+    width: auto;
+    justify-self: start;
+  }
+}

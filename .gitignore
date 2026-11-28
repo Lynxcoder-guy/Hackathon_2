@@ -8,6 +8,8 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+Hackathon2_backend_branch1
+Hackathon2_backend.zip
 dist
 dist-ssr
 *.local

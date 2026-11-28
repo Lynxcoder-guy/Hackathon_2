@@ -1,0 +1,69 @@
+:root {
+  --color-ink: #254441;
+  --color-muted: #a1d2a1;
+  --color-primary: #ff6f59;
+  --color-primary-dark: #db504a;
+  --color-surface: #ffffff;
+  --color-border: #a1d2a1;
+  --color-page: #fffff0;
+  --color-danger: #db504a;
+  --shadow-card: 0 0.75rem 2rem rgb(37 68 65 / 8%);
+  --radius-card: 1rem;
+}
+
+.login-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.simple-login {
+  width: min(100% - 2rem, 38rem);
+  margin-inline: auto;
+  padding: 2rem;
+  border-radius: 2rem;
+  padding-block: 2rem 3rem;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.simple-login__header {
+  margin-bottom: 1rem;
+}
+
+.simple-login__title {
+  margin-bottom: 0;
+}
+
+.simple-login__form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.simple-login__field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.simple-login__input {
+  min-width: 0;
+}
+
+.simple-login__submit {
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .simple-login {
+    padding-block: 3.5rem;
+  }
+
+  .simple-login__form {
+    padding: 1.75rem;
+  }
+}
