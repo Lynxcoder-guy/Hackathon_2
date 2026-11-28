@@ -5,9 +5,9 @@ export default function WelcomeScreen() {
     return (
         <main className="welcome">
             <header className="welcome__header">
-                <h1 className="welcome__title">Selamat datang HealthNoter</h1>
+                <h1 className="welcome__title">Selamat datang di HealthNoter</h1>
                 <p className="welcome__description">
-                    Mudahkan anda untuk Memantau dan Mencatat data kesehatan anda untuk mempermudah pengecekan kesehatan.
+                    Pantau dan Catat kesehatan anda dan komunitas anda dengan lebih cepat dan mudah.
                 </p>
             </header>
 
