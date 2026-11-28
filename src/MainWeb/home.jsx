@@ -166,11 +166,6 @@ export default function HomeScreen() {
         {logSuccess && <p role="status">{logSuccess}</p>}
       </form>
       <section className="actionable-plan-todo-list">
-        {state?.postCheckupAiGenerated === false && (
-          <p role="status">
-            AI tidak tersedia untuk membuat rencana. Periksa pesan error di terminal backend.
-          </p>
-        )}
         {state?.postCheckupAiGenerated === true && state.postCheckupTaskCount === 0 && (
           <p role="status">
             Tidak ada tindakan khusus yang tercantum dalam saran dokter.
